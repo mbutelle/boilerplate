@@ -1,5 +1,5 @@
 {
-    "name": "mbutelle/boilerplate",
+    "name": "app/api",
     "type": "public",
     "license": "MIT",
     "minimum-stability": "stable",
