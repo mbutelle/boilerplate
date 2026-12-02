@@ -13,6 +13,10 @@
 # environnement qui marchait la veille.
 FROM node:24-slim
 
+# Derrière un proxy (un poste d'agent, un réseau d'entreprise), corepack 0.36 ne le
+# prend qu'avec cette variable. En ARG, elle ne vaut que pour le build : à
+# l'exécution, Node garde son comportement par défaut.
+ARG NODE_USE_ENV_PROXY=1
 # Le cache corepack vit à un chemin fixe et lisible par tous, gravé dans l'image.
 ENV COREPACK_HOME=/opt/corepack
 RUN corepack enable && corepack prepare pnpm@10.30.3 --activate
